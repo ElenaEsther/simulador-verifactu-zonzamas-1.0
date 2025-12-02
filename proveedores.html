@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Proveedores</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <script src="js/baseDatos.js"></script>
+    <script src="js/proveedores.js" defer></script>
+</head>
+<body>
+
+<header>
+    <h1>Gestión de Proveedores</h1>
+</header>
+
+<form id="formProveedor">
+    <label>Razón Social:</label>
+    <input type="text" id="nombre" required>
+
+    <label>NIF:</label>
+    <input type="text" id="nif" required>
+
+    <label>Dirección:</label>
+    <input type="text" id="direccion">
+
+    <label>Isla:</label>
+    <select id="isla">
+        <option>Lanzarote</option>
+        <option>Fuerteventura</option>
+        <option>Gran Canaria</option>
+        <option>Tenerife</option>
+        <option>La Palma</option>
+        <option>La Gomera</option>
+        <option>El Hierro</option>
+    </select>
+
+    <label>Email:</label>
+    <input type="email" id="email">
+
+    <label>Teléfono:</label>
+    <input type="text" id="telefono">
+
+    <label>Plazo de pago (días):</label>
+    <input type="number" id="plazo" value="30">
+
+    <button type="submit">Guardar Proveedor</button>
+</form>
+
+<div class="menu">
+    <h2>Listado de Proveedores</h2>
+    <ul id="listaProveedores"></ul>
+</div>
+
+<footer>
+    <a href="index.html" class="boton">⬅ Volver al menú</a>
+</footer>
+
+</body>
+</html>

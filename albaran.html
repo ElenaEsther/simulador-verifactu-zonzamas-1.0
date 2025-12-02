@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Generar Albarán</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <script src="js/baseDatos.js"></script>
+    <script src="js/albaran.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <h1>Generar Albarán</h1>
+</header>
+
+<form id="formAlbaran">
+
+    <h2>Datos del Cliente</h2>
+    <label>Seleccione cliente:</label>
+    <select id="clienteSelect"></select>
+
+    <h2>Datos del Albarán</h2>
+
+    <label>Tipo de albarán:</label>
+    <select id="tipoAlbaran" required>
+        <option value="compra">Compra (entra mercancía)</option>
+        <option value="venta">Venta (sale mercancía)</option>
+    </select>
+
+    <label>Número de albarán:</label>
+    <input type="text" id="numAlbaran" required>
+
+    <label>Fecha:</label>
+    <input type="date" id="fecha" required>
+
+    <h2>Líneas del Albarán</h2>
+
+    <div id="lineas"></div>
+
+    <button type="button" onclick="agregarLinea()">+ Añadir línea</button>
+
+    <h3 id="subtotal">Total unidades: 0</h3>
+
+    <button type="submit">Generar Albarán</button>
+</form>
+
+<div id="resultado" style="display:none;">
+    <h2>Albarán Generado</h2>
+
+    <div id="albaranFinal"></div>
+
+    <button onclick="window.print()">🖨️ Imprimir</button>
+    <a href="index.html" class="boton">⬅ Volver</a>
+</div>
+
+<footer>
+    Simulador Verifactu – CIFP Zonzamas
+</footer>
+
+</body>
+</html>

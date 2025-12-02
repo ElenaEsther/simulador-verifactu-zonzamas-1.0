@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Visualizar Factura</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <script src="js/baseDatos.js"></script>
+
+    <style>
+        #doc {
+            width: 70%;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 3px 10px rgba(0,0,0,0.2);
+        }
+        h2, h3 { margin-bottom: 5px; }
+    </style>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const factura = BD.cargar("facturaTemp");
+
+            if (!factura) {
+                document.getElementById("doc").innerHTML = "<p>No se pudo cargar la factura.</p>";
+                return;
+            }
+
+            let html = `
+                <h2>Factura Nº ${factura.numero}</h2>
+                <p><strong>Fecha:</strong> ${factura.fecha}</p>
+
+                <h3>Cliente:</h3>
+                <p>${factura.cliente}</p>
+
+                <h3>Líneas:</h3>
+            `;
+
+            factura.lineas.forEach(l => {
+                html += `<p>${l.concepto} — ${l.cantidad} x ${l.precio} = <strong>${l.totalLinea.toFixed(2)} €</strong></p>`;
+            });
+
+            html += `
+                <h3>Total:</h3>
+                <p><strong>${factura.total} €</strong></p>
+            `;
+
+            document.getElementById("doc").innerHTML = html;
+        });
+    </script>
+</head>
+
+<body>
+
+<header>
+    <h1>Visualizar Factura</h1>
+</header>
+
+<div id="doc"></div>
+
+<br>
+<button onclick="window.print()">🖨️ Imprimir</button>
+<a href="facturas.html" class="boton">⬅ Volver</a>
+
+</body>
+</html>

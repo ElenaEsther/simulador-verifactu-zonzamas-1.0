@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Visualizar Albarán</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <script src="js/baseDatos.js"></script>
+
+    <style>
+        #doc {
+            width: 70%;
+            margin: auto;
+            padding: 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0px 3px 10px rgba(0,0,0,0.2);
+        }
+        h2, h3 { margin-bottom: 5px; }
+    </style>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const albaran = BD.cargar("albaranTemp");
+
+            if (!albaran) {
+                document.getElementById("doc").innerHTML = "<p>No se pudo cargar el albarán.</p>";
+                return;
+            }
+
+            let html = `
+                <h2>Albarán Nº ${albaran.numero}</h2>
+                <p><strong>Fecha:</strong> ${albaran.fecha}</p>
+                <p><strong>Tipo:</strong> ${albaran.tipo.toUpperCase()}</p>
+
+                <h3>Empresa:</h3>
+                <p>${albaran.empresa.nombre}<br>
+                ${albaran.empresa.cif}<br>
+                ${albaran.empresa.direccion} – ${albaran.empresa.isla}</p>
+
+                <h3>Cliente:</h3>
+                <p>${albaran.cliente.nombre}<br>
+                ${albaran.cliente.nif}<br>
+                ${albaran.cliente.direccion} – ${albaran.cliente.isla}</p>
+
+                <h3>Líneas:</h3>
+            `;
+
+            albaran.lineas.forEach(l => {
+                html += `<p>${l.concepto} — Cantidad: <strong>${l.cantidad}</strong></p>`;
+            });
+
+            html += `
+                <h3>Total unidades:</h3>
+                <p><strong>${albaran.totalUnidades}</strong></p>
+            `;
+
+            document.getElementById("doc").innerHTML = html;
+        });
+    </script>
+</head>
+
+<body>
+
+<header>
+    <h1>Visualizar Albarán</h1>
+</header>
+
+<div id="doc"></div>
+
+<br>
+<button onclick="window.print()">🖨️ Imprimir</button>
+<a href="albaranes.html" class="boton">⬅ Volver</a>
+
+</body>
+</html>

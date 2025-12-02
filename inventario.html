@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario y PMP</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <script src="js/baseDatos.js"></script>
+    <script src="js/inventario.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <h1>Gestión de Inventario (PMP)</h1>
+</header>
+
+<section class="bloque">
+
+    <h2>Registrar producto</h2>
+
+    <form id="formProducto">
+        <label>Nombre del producto:</label>
+        <input type="text" id="nombreProd" required>
+
+        <label>Stock inicial:</label>
+        <input type="number" id="stockInicial" required>
+
+        <label>Precio unitario inicial (€):</label>
+        <input type="number" id="precioInicial" step="0.01" required>
+
+        <label>Stock mínimo:</label>
+        <input type="number" id="stockMin" value="0">
+
+        <button type="submit">Registrar producto</button>
+    </form>
+
+</section>
+
+
+<section class="bloque">
+
+    <h2>Movimientos de inventario</h2>
+
+    <form id="formMov">
+        <label>Producto:</label>
+        <select id="selectProducto"></select>
+
+        <label>Tipo movimiento:</label>
+        <select id="tipoMov">
+            <option value="entrada">Entrada</option>
+            <option value="salida">Salida</option>
+        </select>
+
+        <label>Cantidad:</label>
+        <input type="number" id="cantidadMov" required>
+
+        <label>Precio unitario (solo para entradas):</label>
+        <input type="number" id="precioMov" step="0.01">
+
+        <button type="submit">Registrar movimiento</button>
+    </form>
+
+</section>
+
+
+<section class="bloque">
+
+    <h2>Estado del inventario</h2>
+
+    <table class="tabla">
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Stock</th>
+                <th>PMP (€)</th>
+                <th>Stock mínimo</th>
+                <th>Valor (€)</th>       <!-- NUEVA COLUMNA -->
+                <th>Alerta</th>
+                <th>Acciones</th>       <!-- NUEVA COLUMNA -->
+            </tr>
+        </thead>
+
+        <tbody id="tablaInventario"></tbody>
+    </table>
+
+</section>
+
+<footer>
+    Simulador VeriFactu – CIFP Zonzamas
+</footer>
+
+</body>
+</html>
+

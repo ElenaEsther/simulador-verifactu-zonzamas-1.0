@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Factura de Compra</title>
+
+    <link rel="stylesheet" href="css/estilo.css">
+    <script src="js/baseDatos.js"></script>
+    <script src="js/factura_compra.js" defer></script>
+</head>
+
+<body>
+
+<header>
+    <h1>Factura de Compra</h1>
+</header>
+
+<form id="formFacturaCompra">
+
+    <h2>Proveedor</h2>
+
+    <label>Seleccionar proveedor:</label>
+    <select id="proveedorSelect"></select>
+
+    <h2>Datos de la Factura de Compra</h2>
+
+    <label>Número factura proveedor:</label>
+    <input type="text" id="numFacturaCompra" required>
+
+    <label>Fecha:</label>
+    <input type="date" id="fecha" required>
+
+    <h2>Líneas de Factura</h2>
+
+    <div id="lineas"></div>
+
+    <button type="button" onclick="agregarLinea()">+ Añadir línea</button>
+
+    <h2>Impuestos</h2>
+
+    <label>IGIC soportado (%):</label>
+    <input type="number" id="igic" value="7">
+
+    <h3 id="subtotal">Subtotal: 0 €</h3>
+    <h3 id="total">Total: 0 €</h3>
+
+    <button type="submit">Registrar Factura de Compra</button>
+</form>
+
+<div id="resultado" style="display:none;">
+    <h2>Factura guardada correctamente</h2>
+
+    <div id="facturaCompraFinal"></div>
+
+    <button onclick="window.print()">🖨️ Imprimir</button>
+    <a href="index.html" class="boton">⬅ Volver</a>
+</div>
+
+<footer>
+    Simulador VeriFactu – CIFP Zonzamas
+</footer>
+
+</body>
+</html>

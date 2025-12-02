@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear Empresa</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <script src="js/baseDatos.js"></script>
+    <script src="js/empresa.js" defer></script>
+</head>
+<body>
+<header>
+    <h1>Crear Empresa</h1>
+</header>
+
+<form id="formEmpresa">
+    <label>Nombre de la empresa:</label>
+    <input type="text" id="nombre" required>
+
+    <label>CIF/NIF:</label>
+    <input type="text" id="cif" required>
+
+    <label>Dirección:</label>
+    <input type="text" id="direccion">
+
+    <label>Isla:</label>
+    <select id="isla">
+        <option>Lanzarote</option>
+        <option>Fuerteventura</option>
+        <option>Gran Canaria</option>
+        <option>Tenerife</option>
+        <option>La Palma</option>
+        <option>La Gomera</option>
+        <option>El Hierro</option>
+    </select>
+
+    <label>Tipo de empresa:</label>
+    <select id="tipo" required>
+        <option value="comercial">Comercial</option>
+        <option value="industrial">Industrial</option>
+        <option value="mixta">Mixta</option>
+    </select>
+
+    <button type="submit">Guardar Empresa</button>
+</form>
+
+<footer>
+    <a href="index.html" class="boton">⬅ Volver al menú</a>
+</footer>
+
+</body>
+</html>

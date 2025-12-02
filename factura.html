@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Factura</title>
+    <link rel="stylesheet" href="css/estilo.css">
+    <script src="js/baseDatos.js"></script>
+    <script src="js/qr.js"></script>
+    <script src="js/factura.js" defer></script>
+</head>
+<body>
+
+<header>
+    <h1>Factura</h1>
+</header>
+
+<form id="formFactura">
+    <h2>Datos del Cliente</h2>
+
+    <label>Seleccionar cliente:</label>
+    <select id="clienteSelect"></select>
+
+    <h2>Datos de la Factura</h2>
+
+    <label>Número de factura:</label>
+    <input type="text" id="numFactura" required>
+
+    <label>Fecha:</label>
+    <input type="date" id="fecha" required>
+
+    <h2>Líneas de Factura</h2>
+
+    <div id="lineas"></div>
+
+    <button type="button" onclick="agregarLinea()">+ Añadir línea</button>
+
+    <h2>Totales</h2>
+
+    <label>Descuento comercial (%):</label>
+    <input type="number" id="dto" value="0">
+
+    <label>IGIC (%):</label>
+    <input type="number" id="igic" value="7">
+
+    <h3 id="subtotal">Subtotal: 0 €</h3>
+    <h3 id="total">Total: 0 €</h3>
+
+    <button type="submit">Generar Factura</button>
+</form>
+
+<div id="resultado" style="display:none;">
+    <h2>Factura Generada</h2>
+
+    <div id="facturaFinal"></div>
+
+    <button onclick="window.print()">🖨️ Imprimir</button>
+    <a href="index.html" class="boton">⬅ Volver</a>
+</div>
+
+<footer>
+    Simulador Verifactu – CIFP Zonzamas
+</footer>
+
+</body>
+</html>
